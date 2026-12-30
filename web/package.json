@@ -1,0 +1,26 @@
+{
+  "name": "eisler-web",
+  "private": true,
+  "version": "0.1.0",
+  "license": "GPL-3.0-or-later",
+  "description": "Local, offline-first, read-only PCB layout reader Web UI for E.I.S.L.E.R.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.2.5",
+    "@fontsource/jetbrains-mono": "^5.2.5"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^5.0.3",
+    "@tsconfig/svelte": "^5.0.4",
+    "svelte": "^5.25.0",
+    "svelte-check": "^4.1.6",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.3"
+  }
+}

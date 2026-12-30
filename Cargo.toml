@@ -1,0 +1,52 @@
+# E.I.S.L.E.R. — Cargo Workspace Manifest
+# Organizes the clean-room Rust PCB parser core, embedded MCP server, and single-binary CLI/Web server.
+
+[workspace]
+resolver = "2"
+members = [
+    "crates/eisler-core",
+    "crates/eisler-mcp",
+    "crates/eisler-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[workspace.dependencies]
+# Serialization & JSON-RPC payloads
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Structured errors (all MIT / Apache-2.0 permissive crates)
+thiserror = "2"
+anyhow = "1"
+
+# In-memory ZIP archive extraction for generic boardview project bundles
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+# R-Tree spatial indexing for O(log N) hover, click, and proximity queries
+rstar = "0.12"
+
+# Async runtime & HTTP / WebSocket server
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.8", features = ["ws", "multipart"] }
+tower-http = { version = "0.6", features = ["cors", "limit"] }
+futures-util = "0.3"
+
+# CLI argument parsing & logging
+clap = { version = "4", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Embed compiled static Web UI assets directly into the single Rust binary
+rust-embed = "8"
+mime_guess = "2"
+
+# Auto-open default browser on `eisler open`
+open = "5"
+
+# Internal workspace crates
+eisler-core = { path = "crates/eisler-core" }
+eisler-mcp = { path = "crates/eisler-mcp" }

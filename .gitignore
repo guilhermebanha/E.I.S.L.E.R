@@ -1,0 +1,37 @@
+# Local project plan, VCS metadata, and local test fixtures (explicitly excluded)
+PROJECT.MD
+.git/
+testfiles/
+tests/fixtures/
+
+# Proprietary PCB / boardview files & archives
+*.brd
+*.jrl
+*.jrl,*
+*.bdv
+*.fz
+*.cad
+*.zip
+*.rar
+*.7z
+
+# Exception: allow reference motherboard in examples/
+!examples/eisler-atlas-m1.brd
+
+# Rust / Cargo build output
+/target/
+**/target/
+Cargo.lock
+
+# Node / Vite frontend build & dependencies
+web/node_modules/
+web/dist/
+web/.vite/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

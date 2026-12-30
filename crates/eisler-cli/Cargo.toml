@@ -1,0 +1,29 @@
+# eisler-cli — Single-binary E.I.S.L.E.R. application (`eisler open`, `eisler serve`, `eisler mcp`)
+
+[package]
+name = "eisler-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Local Web UI server, embedded MCP endpoint, and CLI entrypoint for E.I.S.L.E.R."
+
+[[bin]]
+name = "eisler"
+path = "src/main.rs"
+
+[dependencies]
+eisler-core.workspace = true
+eisler-mcp.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+tokio.workspace = true
+axum.workspace = true
+tower-http.workspace = true
+futures-util.workspace = true
+clap.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+rust-embed.workspace = true
+mime_guess.workspace = true
+open.workspace = true

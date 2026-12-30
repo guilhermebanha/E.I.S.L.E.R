@@ -1,0 +1,284 @@
+/**
+ * E.I.S.L.E.R. Precision Bench Workbench Stylesheet
+ *
+ * Design Philosophy:
+ * - Matte carbon/slate engineering instrument tuned for microscope & bench lighting.
+ * - Zero gradients, zero glassmorphism, zero backdrop blur, zero glow halos.
+ * - Burnished copper/amber (#D9822B) reserved strictly for active controls,
+ *   selection outlines, focus indicators, and highlighted electrical rails.
+ * - 100% offline local typography via bundled @fontsource packages:
+ *   IBM Plex Sans for UI chrome and JetBrains Mono (tabular-nums) for all
+ *   physical coordinates, RefDes, pin numbers, net names, and measurements.
+ */
+
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/600.css';
+
+:root {
+  /* Core matte surfaces */
+  --bg-canvas: #0d1012;
+  --bg-panel: #14181c;
+  --bg-raised: #1a1f25;
+  --bg-raised-hover: #212830;
+  --bg-well: #101417;
+
+  /* Crisp 1px structural borders */
+  --border: #262e37;
+  --border-strong: #35404d;
+  --border-subtle: #1d232b;
+
+  /* Burnished copper/amber primary instrument accent */
+  --accent: #d9822b;
+  --accent-hover: #e5933e;
+  --accent-dim: rgba(217, 130, 43, 0.16);
+  --accent-border: rgba(217, 130, 43, 0.55);
+
+  /* Side & telemetry indicators (muted drafting inks, zero neon) */
+  --ink-top: #d97a36;
+  --ink-bottom: #468ce0;
+  --status-ok: #4da870;
+  --status-warn: #c99d3e;
+  --status-err: #cc5c5c;
+
+  /* High-contrast text hierarchy (>= 4.5:1 on panel surfaces) */
+  --text-primary: #e5e9ef;
+  --text-secondary: #96a1ae;
+  --text-muted: #687482;
+
+  /* Typography */
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Structural workbench dimensions */
+  --topbar-h: 40px;
+  --statusbar-h: 26px;
+  --left-pane-w: 264px;
+  --right-pane-w: 304px;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+/* Allow text selection inside data inspection tables and dialogs */
+.selectable {
+  user-select: text;
+}
+
+/* Monospace telemetry & tabular numerical alignment */
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp keyboard focus rings across all interactive controls */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+/* Base reset for flat precision buttons */
+button {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background-color 90ms ease, border-color 90ms ease, color 90ms ease;
+}
+
+button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Standard hairline inputs */
+input[type='text'],
+input[type='search'] {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--text-primary);
+  background-color: var(--bg-well);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 5px 8px;
+  outline: none;
+}
+
+input[type='text']:focus,
+input[type='search']:focus {
+  border-color: var(--accent);
+}
+
+input[type='text']::placeholder,
+input[type='search']::placeholder {
+  color: var(--text-muted);
+}
+
+/* Precision hairline range sliders for layer/feature opacity */
+input[type='range'].cad-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 56px;
+  height: 14px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+
+input[type='range'].cad-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--border-strong);
+  border-radius: 1px;
+}
+
+input[type='range'].cad-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 8px;
+  height: 10px;
+  margin-top: -4px;
+  border-radius: 1px;
+  background: var(--text-secondary);
+  border: 1px solid var(--bg-canvas);
+  transition: background-color 80ms ease;
+}
+
+input[type='range'].cad-slider:hover::-webkit-slider-thumb,
+input[type='range'].cad-slider:focus-visible::-webkit-slider-thumb {
+  background: var(--accent);
+}
+
+input[type='range'].cad-slider::-moz-range-track {
+  height: 2px;
+  background: var(--border-strong);
+  border-radius: 1px;
+}
+
+input[type='range'].cad-slider::-moz-range-thumb {
+  width: 8px;
+  height: 10px;
+  border-radius: 1px;
+  background: var(--text-secondary);
+  border: 1px solid var(--bg-canvas);
+}
+
+/* Compact instrument scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border: 1px solid transparent;
+  border-radius: 1px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--border-strong);
+}
+
+/* Shared inline SVG icon alignment */
+.icon-svg {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* Shared keyboard keycap badge (e.g., Ctrl+K, 1-9, H) */
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 16px;
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text-secondary);
+  background-color: var(--bg-well);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+
+/* Side tags: subtle, high-contrast rectangular drafting badges */
+.side-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-radius: 2px;
+  border: 1px solid transparent;
+}
+
+.side-tag.top {
+  color: var(--ink-top);
+  background-color: rgba(217, 122, 54, 0.12);
+  border-color: rgba(217, 122, 54, 0.35);
+}
+
+.side-tag.bottom {
+  color: var(--ink-bottom);
+  background-color: rgba(70, 140, 224, 0.12);
+  border-color: rgba(70, 140, 224, 0.35);
+}
+
+/* Utility truncation for dense inspector rows */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

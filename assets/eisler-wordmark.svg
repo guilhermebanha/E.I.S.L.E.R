@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  E.I.S.L.E.R. — Minimalist PCB-Trace SVG Wordmark
+  Palette:
+    - Carbon Solder Mask Substrate : #111518 (border #262E35)
+    - Etched Copper Traces & Vias  : #D9822B (highlight #F0A65B)
+    - Silkscreen Geometric Letters : #F3EFEA
+    - Muted Technical Subtitle     : #94A3B8
+  Geometry:
+    - Pure vector paths (zero external webfont dependency for wordmark glyphs)
+    - 45-degree chamfered PCB miter routing on decorative buses and S/R bends
+    - Plated copper through-hole via pads serving as the period separators
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 156" width="720" height="156" role="img" aria-label="E.I.S.L.E.R. — Open-Source Read-Only PCB Layout Reader">
+  <title>E.I.S.L.E.R. — Open-Source Read-Only PCB Layout Reader</title>
+
+  <defs>
+    <!-- Subtle warm copper gradient for etched traces -->
+    <linearGradient id="copperTrace" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B9681B" />
+      <stop offset="50%" stop-color="#D9822B" />
+      <stop offset="100%" stop-color="#F0A65B" />
+    </linearGradient>
+
+    <!-- Subtle PCB alignment micro-grid pattern -->
+    <pattern id="pcbGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="0.85" fill="#1D242B" />
+    </pattern>
+  </defs>
+
+  <!-- Layer 1: Dark carbon PCB substrate card -->
+  <rect x="1" y="1" width="718" height="154" rx="14" fill="#111518" stroke="#262E35" stroke-width="1.5" />
+  <rect x="8" y="8" width="704" height="140" rx="10" fill="url(#pcbGrid)" opacity="0.85" />
+
+  <!-- Layer 2: Corner fiducial marks (classic SMT optical registration targets) -->
+  <g stroke="#2C3640" stroke-width="1.2" fill="none">
+    <circle cx="24" cy="24" r="4.5" />
+    <circle cx="24" cy="24" r="1.4" fill="#D9822B" stroke="none" />
+    <circle cx="696" cy="24" r="4.5" />
+    <circle cx="696" cy="24" r="1.4" fill="#D9822B" stroke="none" />
+    <circle cx="24" cy="132" r="4.5" />
+    <circle cx="24" cy="132" r="1.4" fill="#D9822B" stroke="none" />
+    <circle cx="696" cy="132" r="4.5" />
+    <circle cx="696" cy="132" r="1.4" fill="#D9822B" stroke="none" />
+  </g>
+
+  <!-- Layer 3: Left decorative 45-degree differential copper trace bus + plated vias -->
+  <g fill="none" stroke="url(#copperTrace)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 38 52 L 82 52 L 96 38 L 122 38" stroke-width="2.2" opacity="0.85" />
+    <path d="M 38 70 L 116 70" stroke-width="2.6" />
+    <path d="M 38 88 L 78 88 L 94 104 L 128 104" stroke-width="2.2" opacity="0.7" />
+  </g>
+  <g>
+    <!-- Plated copper via pads (left terminations) -->
+    <circle cx="122" cy="38" r="4.5" fill="#D9822B" />
+    <circle cx="122" cy="38" r="1.8" fill="#111518" />
+
+    <circle cx="116" cy="70" r="5" fill="#F0A65B" />
+    <circle cx="116" cy="70" r="2.1" fill="#111518" />
+
+    <circle cx="128" cy="104" r="4.5" fill="#D9822B" />
+    <circle cx="128" cy="104" r="1.8" fill="#111518" />
+  </g>
+
+  <!-- Layer 4: Right mirrored 45-degree copper trace bus + plated vias -->
+  <g fill="none" stroke="url(#copperTrace)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 682 52 L 638 52 L 624 38 L 598 38" stroke-width="2.2" opacity="0.85" />
+    <path d="M 682 70 L 604 70" stroke-width="2.6" />
+    <path d="M 682 88 L 642 88 L 626 104 L 592 104" stroke-width="2.2" opacity="0.7" />
+  </g>
+  <g>
+    <!-- Plated copper via pads (right terminations) -->
+    <circle cx="598" cy="38" r="4.5" fill="#D9822B" />
+    <circle cx="598" cy="38" r="1.8" fill="#111518" />
+
+    <circle cx="604" cy="70" r="5" fill="#F0A65B" />
+    <circle cx="604" cy="70" r="2.1" fill="#111518" />
+
+    <circle cx="592" cy="104" r="4.5" fill="#D9822B" />
+    <circle cx="592" cy="104" r="1.8" fill="#111518" />
+  </g>
+
+  <!-- Layer 5: Crisp geometric vector wordmark "E.I.S.L.E.R." centered horizontally -->
+  <g id="wordmark" transform="translate(30.5, 0)">
+    <!-- Silkscreen-white 45-degree geometric letter strokes -->
+    <g fill="none" stroke="#F3EFEA" stroke-width="6.4" stroke-linecap="square" stroke-linejoin="miter">
+      <!-- E -->
+      <path d="M 165 44 L 135 44 L 135 96 L 165 96 M 135 70 L 159 70" />
+      <!-- I -->
+      <path d="M 203 44 L 225 44 M 214 44 L 214 96 M 203 96 L 225 96" />
+      <!-- S (45-degree PCB miter bends) -->
+      <path d="M 294 52 L 286 44 L 269 44 L 262 51 L 262 63 L 269 70 L 287 70 L 294 77 L 294 89 L 287 96 L 269 96 L 262 88" />
+      <!-- L -->
+      <path d="M 334 44 L 334 96 L 363 96" />
+      <!-- E -->
+      <path d="M 432 44 L 402 44 L 402 96 L 432 96 M 402 70 L 426 70" />
+      <!-- R (45-degree PCB miter upper bowl + diagonal leg) -->
+      <path d="M 472 96 L 472 44 L 495 44 L 503 52 L 503 63 L 495 71 L 472 71 M 488 71 L 504 96" />
+    </g>
+
+    <!-- Plated copper via pads acting as the six period dots in E.I.S.L.E.R. -->
+    <g>
+      <circle cx="184" cy="93" r="5.0" fill="#D9822B" />
+      <circle cx="184" cy="93" r="2.0" fill="#111518" />
+
+      <circle cx="243" cy="93" r="5.0" fill="#D9822B" />
+      <circle cx="243" cy="93" r="2.0" fill="#111518" />
+
+      <circle cx="313" cy="93" r="5.0" fill="#D9822B" />
+      <circle cx="313" cy="93" r="2.0" fill="#111518" />
+
+      <circle cx="381" cy="93" r="5.0" fill="#D9822B" />
+      <circle cx="381" cy="93" r="2.0" fill="#111518" />
+
+      <circle cx="451" cy="93" r="5.0" fill="#D9822B" />
+      <circle cx="451" cy="93" r="2.0" fill="#111518" />
+
+      <circle cx="522" cy="93" r="5.0" fill="#F0A65B" />
+      <circle cx="522" cy="93" r="2.0" fill="#111518" />
+    </g>
+  </g>
+
+  <!-- Layer 6: Subtle etched divider trace & technical descriptor -->
+  <line x1="164" y1="112" x2="556" y2="112" stroke="#D9822B" stroke-width="1.2" opacity="0.45" />
+  <circle cx="164" cy="112" r="2.2" fill="#D9822B" opacity="0.7" />
+  <circle cx="556" cy="112" r="2.2" fill="#D9822B" opacity="0.7" />
+
+  <text
+    x="360"
+    y="132"
+    text-anchor="middle"
+    fill="#94A3B8"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace"
+    font-size="11"
+    font-weight="600"
+    letter-spacing="3.2"
+  >OPEN-SOURCE READ-ONLY PCB LAYOUT READER</text>
+</svg>

@@ -1,0 +1,17 @@
+# eisler-core — Pure Rust clean-room PCB parser, generic project loader, R-tree spatial index, and query engine.
+
+[package]
+name = "eisler-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Clean-room read-only PCB layout binary parser, geometry model, and spatial query engine for E.I.S.L.E.R."
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+zip.workspace = true
+rstar.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

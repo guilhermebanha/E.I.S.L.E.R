@@ -1,0 +1,27 @@
+{
+  "name": "eisler",
+  "displayName": "E.I.S.L.E.R. PCB Layout Reader",
+  "version": "0.1.0",
+  "description": "Antigravity MCP communicator plugin for the E.I.S.L.E.R. independent read-only PCB layout reader. Queries live board geometry, components, pinouts, electrical nets, proximity, and power landmarks while syncing the local browser viewport.",
+  "author": {
+    "name": "E.I.S.L.E.R. Contributors"
+  },
+  "license": "GPL-3.0-or-later",
+  "category": "Hardware & Electronics",
+  "keywords": [
+    "pcb",
+    "boardview",
+    "electronics",
+    "hardware",
+    "mcp",
+    "eisler"
+  ],
+  "skills": "./skills",
+  "rules": "./rules/AGENTS.md",
+  "mcpServers": "./mcp_config.json",
+  "suggestedPrompts": [
+    "Open examples/eisler-atlas-m1.brd in E.I.S.L.E.R. and summarize the copper stackup and power rails",
+    "Inspect U1 in E.I.S.L.E.R., print its pin-to-net table, and center it in the browser viewer",
+    "Trace net +3V3_ALW in E.I.S.L.E.R., group connected parts by type, and highlight it live"
+  ]
+}
